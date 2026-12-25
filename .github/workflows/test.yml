@@ -1,0 +1,40 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }}, DSH ${{ matrix.dsh }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        dsh: [0.2.0-rc.2, 0.3.0-rc.4]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Unit tests
+        run: npm test
+      - name: Install DSH and test tools
+        run: |
+          npm install --global pnpm@10
+          npm install --prefix "${{ runner.temp }}/dsh" --no-audit --no-fund @deepseek-ai/dsh@${{ matrix.dsh }}
+          npm ci --prefix test
+      - name: End-to-end test
+        run: npm run test:e2e
+        env:
+          DSH_BIN: ${{ runner.temp }}/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js

@@ -1,0 +1,67 @@
+{
+  "name": "dsh-provider-credits",
+  "version": "1.0.0",
+  "description": "Show the remaining balance of your model providers in DeepSeek Harness (DSH). Unofficial plugin.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "balance",
+    "quota",
+    "usage"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gordonynh/dsh-provider-credits.git"
+  },
+  "type": "module",
+  "icon": "./icon.svg",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.zh-CN.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.0-rc.2 <0.4.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-commands": ">=0.2.0-rc.2 <0.4.0-0",
+    "@deepseek-ai/dsh-credentials": ">=0.2.0-rc.2 <0.4.0-0",
+    "@deepseek-ai/dsh-launch-environment": ">=0.2.0-rc.2 <0.4.0-0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.0-rc.2 <0.4.0-0",
+    "@deepseek-ai/schemastery": "^3.18.4"
+  },
+  "scripts": {
+    "test": "node --test test/unit.test.mjs",
+    "test:e2e": "node test/e2e.mjs"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
+    }
+  }
+}
